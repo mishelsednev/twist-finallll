@@ -121,6 +121,8 @@ footer {
         font-size: 30px;
     }
 
+}
+
 /* אזור קצת עליי */
 .about {
     max-width: 1200px;
@@ -136,4 +138,3 @@ footer {
     padding-bottom: 10px;
 }
 
-}
