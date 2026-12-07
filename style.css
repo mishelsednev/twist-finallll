@@ -1,3 +1,5 @@
+
+/* הגדרות כלליות */
 * {
     box-sizing: border-box;
 }
@@ -6,59 +8,53 @@ body {
     margin: 0;
     font-family: Arial, sans-serif;
     direction: rtl;
-    background: #f4eee5 url("background.jpg") center / cover fixed;
+    background-image: url("background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
     color: #243047;
 }
 
+/* כותרת עליונה */
 header {
     background: #243047;
-    color: #fff;
+    color: #ffffff;
     text-align: center;
-    padding: 55px 20px;
+    padding: 45px 20px;
     border-bottom: 5px solid #e6a15c;
 }
 
 header h1 {
-    font-size: clamp(30px, 5vw, 46px);
+    font-size: 42px;
     margin: 0 0 12px;
 }
 
 header p {
     font-size: 18px;
     color: #e6c9a8;
-    margin: 0;
 }
 
-.about {
-    max-width: 1100px;
-    width: calc(100% - 40px);
-    margin: 35px auto 0;
-    text-align: center;
-    line-height: 1.9;
-}
-
+/* שלוש העמודות */
 main {
     display: flex;
     justify-content: center;
     align-items: stretch;
     gap: 25px;
     max-width: 1200px;
-    margin: 35px auto 60px;
+    margin: 60px auto;
     padding: 20px;
 }
 
 .column {
     flex: 1;
-    min-width: 0;
     background: #fffaf2;
     padding: 25px;
     border-radius: 18px;
     border: 2px solid #e6a15c;
     box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-    line-height: 1.8;
 }
 
-.column h2, .about h2 {
+.column h2 {
     color: #243047;
     font-size: 25px;
     border-bottom: 3px solid #e6a15c;
@@ -74,6 +70,7 @@ main {
     margin-bottom: 8px;
 }
 
+/* קישורים */
 a {
     color: #a34f42;
     font-weight: bold;
@@ -82,41 +79,61 @@ a {
 }
 
 a:hover {
-    color: #fff;
+    color: #ffffff;
     background: #a34f42;
     padding: 5px 9px;
     border-radius: 6px;
 }
 
+/* תמונת השראה */
 .column img {
-    display: block;
     width: 100%;
     border-radius: 12px;
     margin-top: 15px;
 }
 
+/* מסגרת מיוחדת */
 .special-box {
-    border: 2px dashed #a34f42;
+    border: 3px dashed #a34f42;
     padding: 20px;
-    margin-top: 20px;
+    margin-top: 25px;
     border-radius: 12px;
     background: #f5e4d1;
 }
 
+/* תחתית האתר */
 footer {
     background: #243047;
     color: white;
     text-align: center;
     padding: 25px;
+    margin-top: 60px;
 }
 
-@media (max-width: 800px) {
+/* התאמה לטלפונים */
+@media (max-width: 750px) {
     main {
         flex-direction: column;
-        margin: 20px auto 40px;
+        margin: 20px auto;
     }
 
-    .column {
-        width: 100%;
+    header h1 {
+        font-size: 30px;
     }
+
+/* אזור קצת עליי */
+.about {
+    max-width: 1200px;
+    width: calc(100% - 40px);
+    margin: 35px auto 0;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.about h2 {
+    color: #243047;
+    border-bottom: 2px solid #e6a15c;
+    padding-bottom: 10px;
+}
+
 }
