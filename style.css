@@ -1,320 +1,139 @@
 
+/* הגדרות כלליות */
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    overflow: hidden;
-    font-family: Georgia, serif;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    background-image: url("background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #243047;
 }
 
-/* SKY */
-.sky {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-    isolation: isolate;
-
-    background: linear-gradient(
-        to bottom,
-        #87ceeb,
-        #c8e7f3,
-        #fff0d0
-    );
-}
-
-/* GRAY SKY */
-.sky::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        to bottom,
-        #667783,
-        #929da3,
-        #b9bfbe
-    );
-
-    opacity: 0;
-    z-index: 1;
-    pointer-events: none;
-
-    animation: graySky 3s ease 8s forwards;
-}
-
-
-/* SUN SPRITE */
-.sun {
-    position: absolute;
-    width: 150px;
-    height: 150px;
-
-    background-image: url("SUN.png");
-    background-repeat: no-repeat;
-    background-size: 800% 100%;
-
-    z-index: 3;
-
-    animation:
-        sunTravel 9s ease-in-out forwards,
-        sunSprite 1.5s steps(8) infinite;
-}
-
-/* SPRITE ANIMATION */
-@keyframes sunSprite {
-    from {
-        background-position: 0 0;
-    }
-
-    to {
-        background-position: 100% 0;
-    }
-}
-
-
-/* CLOUDS */
-.cloud {
-    position: absolute;
-    width: 180px;
-    height: 55px;
-
-    background: white;
-    border-radius: 50px;
-    opacity: 0.9;
-
-    z-index: 2;
-}
-
-.cloud::before,
-.cloud::after {
-    content: "";
-    position: absolute;
-    background: inherit;
-    border-radius: 50%;
-}
-
-.cloud::before {
-    width: 75px;
-    height: 75px;
-    left: 25px;
-    top: -35px;
-}
-
-.cloud::after {
-    width: 90px;
-    height: 90px;
-    right: 20px;
-    top: -45px;
-}
-
-.cloud-one {
-    top: 25%;
-    left: -220px;
-    animation: moveCloud 25s linear infinite;
-}
-
-.cloud-two {
-    top: 65%;
-    left: -220px;
-    transform: scale(0.8);
-    animation: moveCloud 30s linear 5s infinite;
-}
-
-.cloud-three {
-    top: 43%;
-    left: -220px;
-    transform: scale(1.1);
-    animation: moveCloud 28s linear 10s infinite;
-}
-
-/* RAIN */
-.rain {
-    position: absolute;
-    inset: 0;
-    z-index: 4;
-
-    pointer-events: none;
-    opacity: 0;
-
-    background-image: repeating-linear-gradient(
-        105deg,
-        transparent 0px,
-        transparent 13px,
-        rgba(225, 242, 255, 0.9) 14px,
-        rgba(225, 242, 255, 0.9) 16px,
-        transparent 17px,
-        transparent 30px
-    );
-
-    background-size: 35px 55px;
-
-    animation:
-        rainAppear 1.5s ease 9s forwards,
-        rainFall 0.45s linear 9s infinite;
-}
-
-/* POEM */
-.poem {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
-
-    width: 90%;
+/* כותרת עליונה */
+header {
+    background: #243047;
+    color: #ffffff;
     text-align: center;
-
-    z-index: 5;
+    padding: 45px 20px;
+    border-bottom: 5px solid #e6a15c;
 }
 
-.line {
+header h1 {
+    font-size: 42px;
+    margin: 0 0 12px;
+}
+
+header p {
+    font-size: 18px;
+    color: #e6c9a8;
+}
+
+/* שלוש העמודות */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+.column {
+    flex: 1;
+    background: #fffaf2;
+    padding: 25px;
+    border-radius: 18px;
+    border: 2px solid #e6a15c;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.column h2 {
+    color: #243047;
+    font-size: 25px;
+    border-bottom: 3px solid #e6a15c;
+    padding-bottom: 12px;
+}
+
+.column ul {
+    padding-right: 20px;
+    line-height: 2.5;
+}
+
+.column li {
+    margin-bottom: 8px;
+}
+
+/* קישורים */
+a {
+    color: #a34f42;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: #ffffff;
+    background: #a34f42;
+    padding: 5px 9px;
+    border-radius: 6px;
+}
+
+/* תמונת השראה */
+.column img {
+    width: 100%;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+/* מסגרת מיוחדת */
+.special-box {
+    border: 3px dashed #a34f42;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 12px;
+    background: #f5e4d1;
+}
+
+/* תחתית האתר */
+footer {
+    background: #243047;
     color: white;
-    font-size: clamp(30px, 5vw, 65px);
-    font-weight: normal;
-    margin: 25px 0;
-
-    text-shadow: 2px 3px 8px rgba(40, 60, 70, 0.4);
-
-    opacity: 0;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
 }
 
-/* TEXT ANIMATIONS */
-.line-one {
-    animation: appearLeft 2s ease 0.5s forwards;
+/* התאמה לטלפונים */
+@media (max-width: 750px) {
+    main {
+        flex-direction: column;
+        margin: 20px auto;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+/* אזור קצת עליי */
+.about {
+    max-width: 1200px;
+    width: calc(100% - 40px);
+    margin: 35px auto 0;
+    text-align: center;
+    line-height: 1.8;
 }
 
-.line-two {
-    animation: appearGrow 2s ease 3s forwards;
+.about h2 {
+    color: #243047;
+    border-bottom: 2px solid #e6a15c;
+    padding-bottom: 10px;
 }
 
-.line-three {
-    animation: appearUp 2s ease 5.5s forwards;
-}
-
-.line-four {
-    animation: appearFade 2s ease 8s forwards;
-}
-
-/* SUN MOVEMENT */
-@keyframes sunTravel {
-    0% {
-        left: calc(100% - 150px);
-        top: 68%;
-        opacity: 1;
-    }
-
-    35% {
-        left: 65%;
-        top: 42%;
-        opacity: 1;
-    }
-
-    70% {
-        left: 25%;
-        top: 45%;
-        opacity: 1;
-    }
-
-    100% {
-        left: -170px;
-        top: 68%;
-        opacity: 0;
-    }
-}
-
-/* SKY TURNS GRAY */
-@keyframes graySky {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-/* CLOUD MOVEMENT */
-@keyframes moveCloud {
-    from {
-        left: -220px;
-    }
-
-    to {
-        left: 110%;
-    }
-}
-
-/* RAIN APPEARS */
-@keyframes rainAppear {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 0.9;
-    }
-}
-
-/* RAIN FALLS */
-@keyframes rainFall {
-    from {
-        background-position: 0 0;
-    }
-
-    to {
-        background-position: -20px 55px;
-    }
-}
-
-/* TEXT ANIMATIONS */
-@keyframes appearLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-100px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes appearGrow {
-    from {
-        opacity: 0;
-        transform: scale(0.3);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-@keyframes appearUp {
-    from {
-        opacity: 0;
-        transform: translateY(70px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes appearFade {
-    from {
-        opacity: 0;
-        filter: blur(10px);
-    }
-
-    to {
-        opacity: 1;
-        filter: blur(0);
-    }
 }
