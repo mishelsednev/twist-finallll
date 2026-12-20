@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!-- תיק החקירה – תעלומת המוות | מבנה הדף. הלוגיקה נמצאת ב-script.js -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>תיק החקירה – תעלומת המוות</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- defer: הסקריפט רץ רק אחרי שכל הדף נטען -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- ===== כותרת ===== -->
+    <header class="hero">
+      <svg class="hero__icon" viewBox="0 0 80 80" aria-hidden="true">
+        <circle cx="33" cy="33" r="20" fill="#FFF6E0" stroke="#1F2A44" stroke-width="5"/>
+        <path d="M22 28a13 13 0 0 1 9-8" fill="none" stroke="#F5C542" stroke-width="4" stroke-linecap="round"/>
+        <path d="M48 48l20 20" stroke="#1F2A44" stroke-width="9" stroke-linecap="round"/>
+        <path d="M48 48l6 6" stroke="#C9A27A" stroke-width="9" stroke-linecap="round"/>
+      </svg>
+      <p class="hero__tag">משחק בלשים קטן</p>
+      <h1 class="hero__title">תיק החקירה – תעלומת המוות</h1>
+    </header>
+
+    <!-- ===== תיאור המקרה ===== -->
+    <section class="case" aria-labelledby="case-title">
+      <h2 id="case-title" class="case__title">על המקרה</h2>
+      <p>
+        דני נמצא ללא רוח חיים בביתו. המשפחה טוענת שהמוות נגרם בגלל התרופות שקיבל,
+        וחברת הביטוח טוענת שמצבו הבריאותי והשימוש בחומרים אסורים הם שהובילו למותו.
+      </p>
+      <p class="case__mission">
+        <strong>המשימה שלך, בלש:</strong> עברו על החפצים שנמצאו בזירה ואספו את כולם לתיק הראיות.
+      </p>
+    </section>
+
+    <!-- ===== אזור החפצים הזמינים ===== -->
+    <section class="panel panel--items" id="items-area" aria-labelledby="items-title">
+      <div class="panel__head">
+        <h2 id="items-title" class="panel__title">החפצים בזירה</h2>
+        <p class="panel__hint">לחצו על חפץ כדי לאסוף אותו לתיק הראיות</p>
+      </div>
+
+      <!-- id="items-list": כאן נמצאות הכרטיסיות שעוד לא נאספו -->
+      <div class="cards" id="items-list">
+
+        <!-- 1. בקבוק תרופות -->
+        <article class="card" data-item="medicine-bottle">
+          <div class="card__art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <rect x="24" y="8" width="32" height="14" rx="5" fill="#F5C542" stroke="#1F2A44" stroke-width="3"/>
+              <rect x="20" y="20" width="40" height="52" rx="9" fill="#C9A27A" stroke="#1F2A44" stroke-width="3"/>
+              <rect x="25" y="32" width="30" height="26" rx="4" fill="#FFF6E0" stroke="#1F2A44" stroke-width="2.5"/>
+              <path d="M40 36v8M36 40h8" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
+              <path d="M30 51h20" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="card__name">בקבוק תרופות</h3>
+          <p class="card__desc">בקבוק עם תרופות שדני קיבל. מה כתוב על התווית?</p>
+        </article>
+
+        <!-- 2. תיק רפואי -->
+        <article class="card" data-item="medical-bag">
+          <div class="card__art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M28 28v-8a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v8" fill="none" stroke="#1F2A44" stroke-width="4" stroke-linecap="round"/>
+              <rect x="10" y="26" width="60" height="44" rx="10" fill="#C9A27A" stroke="#1F2A44" stroke-width="3"/>
+              <path d="M10 44h60" stroke="#1F2A44" stroke-width="3"/>
+              <rect x="35" y="40" width="10" height="8" rx="2" fill="#F5C542" stroke="#1F2A44" stroke-width="2.5"/>
+              <circle cx="40" cy="58" r="8" fill="#FFF6E0" stroke="#1F2A44" stroke-width="2.5"/>
+              <path d="M40 54v8M36 58h8" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="card__name">תיק רפואי</h3>
+          <p class="card__desc">תיק עם מסמכים רפואיים שמספרים על מצבו הבריאותי של דני.</p>
+        </article>
+
+        <!-- 3. טלפון נייד -->
+        <article class="card" data-item="mobile-phone">
+          <div class="card__art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <rect x="21" y="6" width="38" height="68" rx="9" fill="#1F2A44"/>
+              <rect x="26" y="14" width="28" height="48" rx="4" fill="#FFF6E0"/>
+              <rect x="29" y="20" width="16" height="9" rx="4" fill="#F5C542" stroke="#1F2A44" stroke-width="2"/>
+              <rect x="35" y="34" width="16" height="9" rx="4" fill="#C9A27A" stroke="#1F2A44" stroke-width="2"/>
+              <rect x="29" y="48" width="12" height="8" rx="4" fill="#F5C542" stroke="#1F2A44" stroke-width="2"/>
+              <circle cx="40" cy="68" r="2.5" fill="#C9A27A"/>
+            </svg>
+          </div>
+          <h3 class="card__name">טלפון נייד</h3>
+          <p class="card__desc">הטלפון של דני. אולי הוא מסתיר הודעות או שיחות אחרונות.</p>
+        </article>
+
+        <!-- 4. כפכפים -->
+        <article class="card" data-item="flip-flops">
+          <div class="card__art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M24 10c-9 0-13 10-12 24s3 34 12 34 12-12 11-26S33 10 24 10z" fill="#C9A27A" stroke="#1F2A44" stroke-width="3"/>
+              <path d="M16 36l8-12 8 12" fill="none" stroke="#F5C542" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="24" cy="38" r="2.5" fill="#1F2A44"/>
+              <path d="M56 14c-9 0-13 10-12 24s3 34 12 34 12-12 11-26S65 14 56 14z" fill="#C9A27A" stroke="#1F2A44" stroke-width="3"/>
+              <path d="M48 40l8-12 8 12" fill="none" stroke="#F5C542" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="56" cy="42" r="2.5" fill="#1F2A44"/>
+            </svg>
+          </div>
+          <h3 class="card__name">כפכפים</h3>
+          <p class="card__desc">זוג כפכפים שנמצא ליד המיטה. אולי הם מספרים משהו על רגעיו האחרונים.</p>
+        </article>
+
+        <!-- 5. כוס מים -->
+        <article class="card" data-item="water-glass">
+          <div class="card__art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M18 12h44l-6 56a6 6 0 0 1-6 5H30a6 6 0 0 1-6-5z" fill="#FFF6E0" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M21 34h38l-3.2 34a4 4 0 0 1-4 3.5H28.200a4 4 0 0 1-4-3.5z" fill="#9FB3D6"/>
+              <path d="M21 34c6 4 12-4 19 0s13-4 19 0" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M26 20l2 20" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+              <circle cx="44" cy="50" r="2.5" fill="#FFF6E0"/>
+              <circle cx="36" cy="58" r="2" fill="#FFF6E0"/>
+            </svg>
+          </div>
+          <h3 class="card__name">כוס מים</h3>
+          <p class="card__desc">כוס שנשארה על השולחן. האם היה בה משהו מעבר למים?</p>
+        </article>
+
+        <!-- 6. יומן אישי -->
+        <article class="card" data-item="personal-diary">
+          <div class="card__art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <rect x="16" y="8" width="50" height="64" rx="6" fill="#1F2A44"/>
+              <rect x="22" y="8" width="44" height="64" rx="6" fill="#C9A27A" stroke="#1F2A44" stroke-width="3"/>
+              <path d="M30 8v64" stroke="#1F2A44" stroke-width="3"/>
+              <rect x="37" y="20" width="22" height="18" rx="4" fill="#FFF6E0" stroke="#1F2A44" stroke-width="2.5"/>
+              <path d="M41 27h14M41 32h9" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M52 8v20l4-4 4 4V8" fill="#F5C542" stroke="#1F2A44" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="48" cy="56" r="5" fill="#F5C542" stroke="#1F2A44" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <h3 class="card__name">יומן אישי</h3>
+          <p class="card__desc">היומן הפרטי של דני, עם רשימות ומחשבות מהימים האחרונים.</p>
+        </article>
+
+        <!-- 7. תוצאות בדיקות -->
+        <article class="card" data-item="test-results">
+          <div class="card__art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <rect x="12" y="10" width="56" height="64" rx="8" fill="#C9A27A" stroke="#1F2A44" stroke-width="3"/>
+              <rect x="30" y="5" width="20" height="12" rx="4" fill="#F5C542" stroke="#1F2A44" stroke-width="3"/>
+              <rect x="19" y="21" width="42" height="47" rx="4" fill="#FFF6E0" stroke="#1F2A44" stroke-width="2.5"/>
+              <path d="M25 33h14M25 41h10" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M25 60l8-9 6 5 9-12" fill="none" stroke="#F5C542" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M25 60l8-9 6 5 9-12" fill="none" stroke="#1F2A44" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="card__name">תוצאות בדיקות</h3>
+          <p class="card__desc">דף עם תוצאות בדיקות שנעשו לאחרונה.</p>
+        </article>
+
+        <!-- 8. צילום זירת האירוע -->
+        <article class="card" data-item="scene-photo">
+          <div class="card__art">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <g transform="rotate(-5 40 40)">
+                <rect x="12" y="10" width="56" height="62" rx="5" fill="#FFF6E0" stroke="#1F2A44" stroke-width="3"/>
+                <rect x="18" y="16" width="44" height="38" rx="3" fill="#1F2A44"/>
+                <circle cx="52" cy="26" r="6" fill="#F5C542"/>
+                <circle cx="55" cy="24" r="5" fill="#1F2A44"/>
+                <path d="M24 50V36l12-9 12 9v14z" fill="#C9A27A" stroke="#FFF6E0" stroke-width="2" stroke-linejoin="round"/>
+                <rect x="33" y="40" width="7" height="10" rx="1.500" fill="#F5C542"/>
+                <path d="M20 22l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#FFF6E0"/>
+                <path d="M24 63h32" stroke="#C9A27A" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <h3 class="card__name">צילום זירת האירוע</h3>
+          <p class="card__desc">תמונה של הזירה כפי שנמצאה, בלי פרטים קשים.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== אזור תיק הראיות ===== -->
+    <section class="panel panel--bag" id="evidence-area" aria-labelledby="bag-title">
+      <div class="bag__tab" aria-hidden="true">תיק</div>
+
+      <div class="panel__head panel__head--bag">
+        <div>
+          <h2 id="bag-title" class="panel__title">תיק הראיות</h2>
+          <p class="panel__hint">לחצו על ראיה בתיק כדי להחזיר אותה לזירה</p>
+        </div>
+
+        <!-- מונה ראיות -->
+        <div class="counter" aria-live="polite">
+          נאספו <span class="counter__num" id="evidence-count">0</span> מתוך 8 ראיות
+        </div>
+      </div>
+
+      <!-- כאן יופיעו הכרטיסיות שנאספו -->
+      <div class="cards cards--bag" id="evidence-list">
+        <p class="empty-note" id="empty-note">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M8 18h32l-3 22a4 4 0 0 1-4 3.500H15a4 4 0 0 1-4-3.500z" fill="#C9A27A" stroke="#1F2A44" stroke-width="2.500" stroke-linejoin="round"/>
+            <path d="M17 18v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#1F2A44" stroke-width="2.500" stroke-linecap="round"/>
+            <path d="M20 30h8" stroke="#1F2A44" stroke-width="2.500" stroke-linecap="round"/>
+          </svg>
+          התיק ריק, לחצו על חפץ כדי לאסוף אותו
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== הודעת הצלחה (מוסתרת עד שייאספו כל 8 הראיות) ===== -->
+    <section class="success" id="success-message" role="status" hidden>
+      <span class="success__emoji" aria-hidden="true">🔍</span>
+      <p class="success__text">כל הכבוד, בלש! אספת את כל הראיות. התיק מוכן לחקירה</p>
+    </section>
+
+    <footer class="footer">
+      תרגיל Vibe Coding · תיק החקירה
+    </footer>
+
+  </div>
+
+  <!-- הודעה קצרה שקופצת כשנאספת ראיה (script.js ממלא את הטקסט) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
